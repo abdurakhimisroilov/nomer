@@ -1,0 +1,137 @@
+// Premium mobile number marketplace — database schema.
+// Phone numbers are always stored as 9-digit strings (operator code + subscriber
+// number, without the +998 country code), never as integers.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ListingStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  phone        String?
+  telegram     String?
+  passwordHash String
+  role         Role      @default(USER)
+  blocked      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  favorites    Favorite[]
+  listings     Listing[]
+  inquiries    Inquiry[]
+}
+
+model Session {
+  // sha256 of the random token kept in the httpOnly cookie
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Category {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  nameRu        String
+  nameUz        String
+  descriptionRu String?
+  descriptionUz String?
+  sortOrder     Int       @default(0)
+  listings      Listing[]
+}
+
+model Listing {
+  id           String        @id @default(cuid())
+  // Short public reference shown to buyers and sent in inquiries, e.g. N-1001
+  ref          Int           @unique @default(autoincrement())
+  // 9 digits: operator code (2) + subscriber number (7). Stored as text.
+  number       String        @unique @db.VarChar(9)
+  prefix       String        @db.VarChar(2)
+  operator     String
+  // null = price on request
+  price        BigInt?
+  status       ListingStatus @default(AVAILABLE)
+  published    Boolean       @default(true)
+  featured     Boolean       @default(false)
+  // pattern tags computed from the digits (tail4, mirror, sequence, …)
+  patterns     String[]
+  descriptionRu String?
+  descriptionUz String?
+  categoryId   String
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  sellerId     String?
+  seller       User?         @relation(fields: [sellerId], references: [id], onDelete: SetNull)
+  views        Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  favorites    Favorite[]
+  inquiries    Inquiry[]
+
+  @@index([published, status])
+  @@index([categoryId])
+  @@index([prefix])
+  @@index([price])
+}
+
+model Favorite {
+  userId    String
+  listingId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, listingId])
+}
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  listingId String?
+  listing   Listing?      @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  // copy of the number at the time of the inquiry, kept if the listing is deleted
+  number    String        @db.VarChar(9)
+  userId    String?
+  user      User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  contact   String
+  message   String?
+  status    InquiryStatus @default(NEW)
+  telegramSent Boolean    @default(false)
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+// Global key/value site settings editable from the admin dashboard
+// (brand name, tagline, contact channels, …).
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

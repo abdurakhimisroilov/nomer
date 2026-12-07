@@ -1,0 +1,50 @@
+# Production stack: isolated PostgreSQL + one-shot migrator + Next.js app.
+# The database has no published port; the app listens on 127.0.0.1 only and is
+# exposed to the internet exclusively through nginx (TLS).
+name: premium-numbers
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: numbers
+      POSTGRES_USER: numbers
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U numbers -d numbers"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., target: migrate }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://numbers:${POSTGRES_PASSWORD}@db:5432/numbers
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+    restart: "no"
+
+  app:
+    build: { context: ., target: runner }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://numbers:${POSTGRES_PASSWORD}@db:5432/numbers
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    ports:
+      - "127.0.0.1:3100:3000"
+    networks: [internal]
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
