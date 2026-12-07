@@ -10,6 +10,7 @@ import { getSettings, siteUrl } from "@/lib/settings";
 import { favoriteIdsFor, listingCardInclude } from "@/lib/listings";
 import { formatDate, formatPrice } from "@/lib/format";
 import { formatNumber, highlightLength } from "@/lib/phone";
+import { getDeliveryConfig } from "@/lib/delivery";
 import { NumberDisplay } from "@/components/NumberDisplay";
 import { NumberCard } from "@/components/NumberCard";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -54,7 +55,7 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
   if (!listing) notFound();
 
   const user = await getCurrentUser();
-  const [{ t, lang }, settings, favs, similar] = await Promise.all([
+  const [{ t, lang }, settings, favs, similar, delivery] = await Promise.all([
     getDict(),
     getSettings(),
     favoriteIdsFor(user?.id),
@@ -69,6 +70,7 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
       orderBy: { createdAt: "desc" },
       take: 3,
     }),
+    getDeliveryConfig(),
   ]);
 
   if (listing.published) {
@@ -178,6 +180,13 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
               {listing.status === "SOLD" ? (
                 <p className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-mist">{t.listing.notAvailable}</p>
               ) : (
+                <>
+                {listing.status === "AVAILABLE" && listing.price !== null && (delivery.tashkentEnabled || delivery.regionalEnabled) && (
+                  <Link href={`/checkout/${listing.number}`} className="btn btn-emerald h-14 w-full px-8 text-base">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></svg>
+                    {t.checkout.buy}
+                  </Link>
+                )}
                 <ContactSeller
                   listingId={listing.id}
                   listingRef={listing.ref}
@@ -186,6 +195,7 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
                   t={{ ...t.contact, button: t.listing.contact }}
                   defaults={{ name: user?.name ?? "", contact: user?.phone ?? (user?.telegram ? `@${user.telegram}` : "") }}
                 />
+                </>
               )}
               <FavoriteButton variant="wide" listingId={listing.id} initial={favs.has(listing.id)} labels={{ add: t.listing.addFav, remove: t.listing.removeFav }} />
             </div>

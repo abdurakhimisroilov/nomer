@@ -9,7 +9,10 @@ export const metadata = { title: "Обзор" };
 
 export default async function AdminHome() {
   await requireAdmin();
-  const [byStatus, unpublished, users, inquiriesNew, inquiriesTotal, favorites, views, inventory, top, recentInq] = await Promise.all([
+  const [ordersActive, ordersAwaiting, ordersCompleted, byStatus, unpublished, users, inquiriesNew, inquiriesTotal, favorites, views, inventory, top, recentInq] = await Promise.all([
+    db.order.count({ where: { status: "ACTIVE" } }),
+    db.order.count({ where: { status: "ACTIVE", deliveryStatus: "AWAITING_CONFIRMATION" } }),
+    db.order.count({ where: { status: "COMPLETED" } }),
     db.listing.groupBy({ by: ["status"], _count: true }),
     db.listing.count({ where: { published: false } }),
     db.user.count(),
@@ -29,6 +32,8 @@ export default async function AdminHome() {
     ["Скрыто / модерация", String(unpublished), "/admin/listings?published=no"],
     ["Новые заявки", `${inquiriesNew} / ${inquiriesTotal}`, "/admin/inquiries"],
     ["Пользователи", String(users), "/admin/users"],
+    ["Заказы: ждут подтверждения", String(ordersAwaiting), "/admin/delivery?ds=AWAITING_CONFIRMATION"],
+    ["Заказы активные / завершённые", `${ordersActive} / ${ordersCompleted}`, "/admin/delivery"],
     ["В избранном", String(favorites)],
     ["Просмотры", String(views._sum.views ?? 0)],
   ];

@@ -9,6 +9,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   const { t } = await getDict();
   const tabs = [
     ["/account", t.account.profile],
+    ["/account/orders", t.orders.title],
     ["/account/favorites", t.account.favorites],
     ["/account/listings", t.account.myListings],
   ];

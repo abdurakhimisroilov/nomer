@@ -110,6 +110,7 @@ export async function updateListingPrice(form: FormData) {
 export async function deleteListing(form: FormData) {
   await requireAdmin();
   const id = cuid.parse(form.get("id"));
+  if ((await db.order.count({ where: { listingId: id, status: "ACTIVE" } })) > 0) return; // active order holds it
   await db.listing.delete({ where: { id } });
   if (form.get("redirect")) redirect("/admin/listings");
   refresh();
@@ -141,6 +142,8 @@ export async function deleteUser(form: FormData) {
   const me = await requireAdmin();
   const id = cuid.parse(form.get("id"));
   if (id === me.id) return;
+  // Users with orders are kept: orders are business records (block the account instead).
+  if ((await db.order.count({ where: { userId: id } })) > 0) return;
   // A deleted seller's numbers must not silently turn into platform listings.
   await db.$transaction([db.listing.deleteMany({ where: { sellerId: id } }), db.user.delete({ where: { id } })]);
   refresh();

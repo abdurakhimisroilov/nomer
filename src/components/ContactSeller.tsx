@@ -63,7 +63,7 @@ export function ContactSeller({
 
   return (
     <>
-      <button type="button" disabled={disabled} onClick={() => dialog.current?.showModal()} className="btn btn-gold h-14 w-full px-8 text-base sm:w-auto">
+      <button type="button" disabled={disabled} onClick={() => dialog.current?.showModal()} className="btn btn-gold h-14 w-full px-8 text-base">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
           <path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4Z" />
         </svg>

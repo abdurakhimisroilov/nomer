@@ -22,6 +22,36 @@ enum ListingStatus {
   SOLD
 }
 
+enum DeliveryMethod {
+  TASHKENT
+  REGIONAL
+}
+
+enum DeliveryStatus {
+  AWAITING_CONFIRMATION
+  PREPARING
+  READY
+  COURIER_ASSIGNED
+  IN_TRANSIT
+  SENT_BY_POST
+  DELIVERED
+  ISSUE
+}
+
+// Legal re-registration of the number to the buyer — independent of delivery.
+enum OwnershipStatus {
+  PENDING
+  IN_PROGRESS
+  VERIFIED
+  FAILED
+}
+
+enum OrderStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
 enum InquiryStatus {
   NEW
   IN_PROGRESS
@@ -43,6 +73,7 @@ model User {
   favorites    Favorite[]
   listings     Listing[]
   inquiries    Inquiry[]
+  orders       Order[]
 }
 
 model Session {
@@ -93,6 +124,7 @@ model Listing {
   updatedAt    DateTime      @updatedAt
   favorites    Favorite[]
   inquiries    Inquiry[]
+  orders       Order[]
 
   @@index([published, status])
   @@index([categoryId])
@@ -134,4 +166,65 @@ model Setting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id        String  @id @default(cuid())
+  // public order number shown to the customer, e.g. #5001
+  ref       Int     @unique @default(autoincrement())
+  listingId String?
+  listing   Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  // snapshot of the number and its price at checkout time
+  number    String  @db.VarChar(9)
+  numberPrice BigInt
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  deliveryMethod DeliveryMethod
+  // null = not known yet ("Цена уточняется менеджером")
+  deliveryFee          BigInt?
+  // only a confirmed fee is added to the total
+  deliveryFeeConfirmed Boolean @default(false)
+
+  fullName     String
+  phone        String
+  region       String? // regional: region key
+  district     String? // Tashkent district key, or regional city/district (free text)
+  address      String
+  instructions String?
+  postalService String?
+
+  deliveryStatus  DeliveryStatus  @default(AWAITING_CONFIRMATION)
+  trackingNumber  String?
+  courierName     String?
+  courierPhone    String?
+  customerComment String? // visible to the customer
+  internalNote    String? // admin only
+
+  ownershipStatus OwnershipStatus @default(PENDING)
+  ownershipNote   String?
+  status          OrderStatus     @default(ACTIVE)
+
+  deliveredAt DateTime?
+  completedAt DateTime?
+  cancelledAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  events      OrderEvent[]
+
+  @@index([status, createdAt])
+  @@index([userId])
+  @@index([deliveryStatus])
+}
+
+// Timeline of status changes shown to the customer and the admin.
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  kind      String   // created | delivery | fee | ownership | tracking | completed | cancelled
+  value     String?
+  createdAt DateTime @default(now())
+
+  @@index([orderId, createdAt])
 }

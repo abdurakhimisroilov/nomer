@@ -13,7 +13,7 @@ export default async function Users(props: PageProps<"/admin/users">) {
   const users = await db.user.findMany({
     where: q ? { OR: [{ email: { contains: q, mode: "insensitive" } }, { name: { contains: q, mode: "insensitive" } }, { phone: { contains: q } }] } : {},
     orderBy: { createdAt: "desc" },
-    include: { _count: { select: { listings: true, favorites: true, inquiries: true } } },
+    include: { _count: { select: { listings: true, favorites: true, inquiries: true, orders: true } } },
     take: 500,
   });
   return (
@@ -46,7 +46,7 @@ export default async function Users(props: PageProps<"/admin/users">) {
                     <div className="text-xs text-fog">{u.email}</div>
                   </td>
                   <td className="px-4 text-mist">{[u.phone, u.telegram && `@${u.telegram}`].filter(Boolean).join(" · ") || "—"}</td>
-                  <td className="px-4 text-xs text-fog">объявл. {u._count.listings} · ♥ {u._count.favorites} · заявок {u._count.inquiries}</td>
+                  <td className="px-4 text-xs text-fog">заказов {u._count.orders} · объявл. {u._count.listings} · ♥ {u._count.favorites} · заявок {u._count.inquiries}</td>
                   <td className="px-4 text-xs text-fog">{formatDateTime(u.createdAt)}</td>
                   <td className="px-4">
                     <span className={`rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold ${u.role === "ADMIN" ? "border-gold-300/40 text-gold-200" : "border-white/10 text-mist"}`}>{u.role === "ADMIN" ? "Админ" : "Пользователь"}</span>
@@ -64,10 +64,12 @@ export default async function Users(props: PageProps<"/admin/users">) {
                           <input type="hidden" name="id" value={u.id} />
                           <button className="btn btn-ghost h-8 px-3 text-xs">{u.blocked ? "Разблокировать" : "Заблокировать"}</button>
                         </form>
-                        <form action={deleteUser}>
-                          <input type="hidden" name="id" value={u.id} />
-                          <ConfirmButton label="Удалить" confirmLabel="Да" />
-                        </form>
+                        {u._count.orders === 0 && (
+                          <form action={deleteUser}>
+                            <input type="hidden" name="id" value={u.id} />
+                            <ConfirmButton label="Удалить" confirmLabel="Да" />
+                          </form>
+                        )}
                       </div>
                     )}
                   </td>

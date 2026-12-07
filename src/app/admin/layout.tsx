@@ -13,15 +13,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const [s, newInquiries, pending] = await Promise.all([
+  const [s, newInquiries, pending, newOrders] = await Promise.all([
     getSettings(),
     db.inquiry.count({ where: { status: "NEW" } }),
     db.listing.count({ where: { published: false, sellerId: { not: null } } }),
+    db.order.count({ where: { status: "ACTIVE", deliveryStatus: "AWAITING_CONFIRMATION" } }),
   ]);
   const nav: [string, string, number?][] = [
     ["/admin", "Обзор"],
     ["/admin/listings", "Номера", pending],
     ["/admin/listings/new", "Добавить номер"],
+    ["/admin/delivery", "Доставка", newOrders],
     ["/admin/inquiries", "Заявки", newInquiries],
     ["/admin/users", "Пользователи"],
     ["/admin/categories", "Категории"],
