@@ -82,7 +82,7 @@ export default async function Home(props: PageProps<"/">) {
         <span className="min-w-0 flex-1">
           <span className="block text-base font-extrabold tracking-wide text-white uppercase sm:text-lg">{t.home.catalogButton}</span>
           <span className="block truncate text-xs text-sky-200/80">
-            <span className="font-bold text-sky-200">{catalogCount}</span> {t.home.catalogButtonSub}
+            <span className="font-bold text-sky-200">{catalogCount}</span> {t.home.catalogButtonSub}<span className="hidden sm:inline"> · {t.home.catalogButtonHint}</span>
           </span>
         </span>
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sky-500 text-white transition-transform duration-300 group-hover:translate-x-1">
