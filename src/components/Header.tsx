@@ -49,7 +49,7 @@ export async function Header() {
       }
     >
       <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={s.brandName}>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sky-100 shadow-[0_0_0_3px] shadow-sky-500/30">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_0_0_3px] shadow-sky-500/30">
           <Emblem className="h-7 w-7" />
         </span>
         <span className="min-w-0 leading-tight">
