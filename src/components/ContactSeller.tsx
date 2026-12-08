@@ -63,7 +63,7 @@ export function ContactSeller({
 
   return (
     <>
-      <button type="button" disabled={disabled} onClick={() => dialog.current?.showModal()} className="btn btn-gold h-14 w-full px-8 text-base">
+      <button type="button" disabled={disabled} onClick={() => dialog.current?.showModal()} className="btn btn-primary h-14 w-full px-8 text-base">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
           <path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4Z" />
         </svg>
@@ -72,7 +72,7 @@ export function ContactSeller({
 
       <dialog
         ref={dialog}
-        className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-gold-300/15 bg-ink-850 p-0 text-cream shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:animate-rise"
+        className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-sky-300/15 bg-ink-850 p-0 text-cream shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:animate-rise"
         aria-labelledby="contact-title"
       >
         <div className="relative p-7">
@@ -81,7 +81,7 @@ export function ContactSeller({
           </button>
           <p className="eyebrow">ID #{listingRef}</p>
           <h2 id="contact-title" className="mt-3 font-display text-xl">{t.title}</h2>
-          <p className="mt-1 font-display text-2xl text-gold">{formatted}</p>
+          <p className="mt-1 font-display text-2xl text-accent">{formatted}</p>
 
           {state?.ok ? (
             <div className="mt-6 space-y-5">
@@ -105,7 +105,7 @@ export function ContactSeller({
                 <textarea id="ci-msg" name="message" rows={3} maxLength={1000} defaultValue={state?.fields?.message} className="field resize-none" />
               </div>
               <FormMessage state={state} />
-              <SubmitButton pendingText={t.sending} className="btn btn-gold h-12 w-full text-sm">{t.send}</SubmitButton>
+              <SubmitButton pendingText={t.sending} className="btn btn-primary h-12 w-full text-sm">{t.send}</SubmitButton>
             </form>
           )}
 
@@ -115,7 +115,7 @@ export function ContactSeller({
               <div className="mt-3 flex flex-col gap-2">
                 {links.map((l) => (
                   <a key={l.href} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="btn btn-ghost h-11 justify-start px-5 text-sm">
-                    <svg viewBox="0 0 24 24" className="h-4 w-4 text-gold-300" fill="currentColor" aria-hidden="true"><path d={l.icon} /></svg>
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky-300" fill="currentColor" aria-hidden="true"><path d={l.icon} /></svg>
                     {l.label}
                   </a>
                 ))}

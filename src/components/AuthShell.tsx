@@ -2,7 +2,7 @@ import { Emblem } from "./Emblem";
 
 export function AuthShell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
-    <div className="relative isolate grid min-h-[calc(100dvh-72px)] place-items-center overflow-hidden px-5 pt-[104px] pb-16">
+    <div className="relative isolate grid min-h-[calc(100dvh-72px)] place-items-center overflow-hidden px-5 pt-10 pb-16">
       <div className="aurora" />
       <div className="grid-lines" />
       <div className="grain" />

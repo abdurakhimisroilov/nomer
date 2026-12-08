@@ -42,14 +42,14 @@ export default async function Users(props: PageProps<"/admin/users">) {
               return (
                 <tr key={u.id} className="border-b border-white/5 last:border-0">
                   <td className="px-4 py-3">
-                    <div className="text-cream">{u.name} {self && <span className="text-xs text-gold-300">(вы)</span>}</div>
+                    <div className="text-cream">{u.name} {self && <span className="text-xs text-sky-300">(вы)</span>}</div>
                     <div className="text-xs text-fog">{u.email}</div>
                   </td>
                   <td className="px-4 text-mist">{[u.phone, u.telegram && `@${u.telegram}`].filter(Boolean).join(" · ") || "—"}</td>
                   <td className="px-4 text-xs text-fog">заказов {u._count.orders} · объявл. {u._count.listings} · ♥ {u._count.favorites} · заявок {u._count.inquiries}</td>
                   <td className="px-4 text-xs text-fog">{formatDateTime(u.createdAt)}</td>
                   <td className="px-4">
-                    <span className={`rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold ${u.role === "ADMIN" ? "border-gold-300/40 text-gold-200" : "border-white/10 text-mist"}`}>{u.role === "ADMIN" ? "Админ" : "Пользователь"}</span>
+                    <span className={`rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold ${u.role === "ADMIN" ? "border-sky-300/40 text-sky-200" : "border-white/10 text-mist"}`}>{u.role === "ADMIN" ? "Админ" : "Пользователь"}</span>
                     {u.blocked && <span className="ml-1 rounded-full border border-red-400/40 px-2.5 py-1 text-[0.65rem] font-semibold text-red-300">Заблокирован</span>}
                   </td>
                   <td className="px-4">

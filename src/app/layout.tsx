@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Unbounded } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 import { getLang } from "@/lib/i18n";
 import { getSettings, siteUrl } from "@/lib/settings";
 import "./globals.css";
 
-const display = Unbounded({ variable: "--font-unbounded", subsets: ["latin", "cyrillic"], weight: ["300", "400", "500", "600"] });
-const sans = Manrope({ variable: "--font-manrope", subsets: ["latin", "cyrillic"] });
+const golos = Golos_Text({ variable: "--font-golos", subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700", "800"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const [s, lang] = await Promise.all([getSettings(), getLang()]);
@@ -25,12 +24,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#030605", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#000f22", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
   return (
-    <html lang={lang === "uz" ? "uz-Latn" : "ru"} className={`${display.variable} ${sans.variable} antialiased`}>
+    <html lang={lang === "uz" ? "uz-Latn" : "ru"} className={`${golos.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

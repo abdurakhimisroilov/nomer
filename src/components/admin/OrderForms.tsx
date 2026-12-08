@@ -54,7 +54,7 @@ export function OrderForm({
           <label className="label" htmlFor="o-fee">Стоимость доставки, сум</label>
           <input id="o-fee" name="deliveryFee" inputMode="numeric" defaultValue={o.deliveryFee} placeholder="уточняется" className="field tnum" />
           <label className="mt-2 flex items-center gap-2 text-sm">
-            <input type="checkbox" name="deliveryFeeConfirmed" defaultChecked={o.deliveryFeeConfirmed} className="h-4 w-4 accent-[#c8a967]" />
+            <input type="checkbox" name="deliveryFeeConfirmed" defaultChecked={o.deliveryFeeConfirmed} className="h-4 w-4 accent-[#5b86b6]" />
             Стоимость подтверждена (добавляется к итогу)
           </label>
         </div>
@@ -85,7 +85,7 @@ export function OrderForm({
         </div>
         <div>
           <label className="label" htmlFor="o-in">Внутренняя заметка (только админы)</label>
-          <textarea id="o-in" name="internalNote" rows={3} maxLength={2000} defaultValue={o.internalNote} className="field resize-y border-gold-300/30" />
+          <textarea id="o-in" name="internalNote" rows={3} maxLength={2000} defaultValue={o.internalNote} className="field resize-y border-sky-300/30" />
         </div>
       </fieldset>
       <FormMessage state={state} />
@@ -99,7 +99,7 @@ export function CompleteOrderButton({ id, ready }: { id: string; ready: boolean 
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="id" value={id} />
-      <SubmitButton className={`btn h-12 w-full px-6 text-sm ${ready ? "btn-emerald" : "btn-ghost"}`}>Завершить покупку</SubmitButton>
+      <SubmitButton className={`btn h-12 w-full px-6 text-sm ${ready ? "btn-secondary" : "btn-ghost"}`}>Завершить покупку</SubmitButton>
       <FormMessage state={state} />
     </form>
   );
@@ -124,7 +124,7 @@ export function DeliverySettingsForm({ cfg, regions }: { cfg: Cfg; regions: Opt[
         <section className="lux-card space-y-4 p-6">
           <label className="flex items-center justify-between gap-3">
             <span className="font-display">Доставка по Ташкенту</span>
-            <input type="checkbox" name="tashkentEnabled" defaultChecked={cfg.tashkentEnabled} className="h-5 w-5 accent-[#c8a967]" />
+            <input type="checkbox" name="tashkentEnabled" defaultChecked={cfg.tashkentEnabled} className="h-5 w-5 accent-[#5b86b6]" />
           </label>
           <div>
             <label className="label" htmlFor="d-tf">Стоимость, сум</label>
@@ -135,7 +135,7 @@ export function DeliverySettingsForm({ cfg, regions }: { cfg: Cfg; regions: Opt[
         <section className="lux-card space-y-4 p-6">
           <label className="flex items-center justify-between gap-3">
             <span className="font-display">Доставка в регионы (почта)</span>
-            <input type="checkbox" name="regionalEnabled" defaultChecked={cfg.regionalEnabled} className="h-5 w-5 accent-[#c8a967]" />
+            <input type="checkbox" name="regionalEnabled" defaultChecked={cfg.regionalEnabled} className="h-5 w-5 accent-[#5b86b6]" />
           </label>
           <div>
             <label className="label" htmlFor="d-rd">Базовая стоимость, сум</label>

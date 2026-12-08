@@ -34,7 +34,7 @@ export default async function Inquiries(props: PageProps<"/admin/inquiries">) {
       <h1 className="mt-3 font-display text-3xl">Заявки</h1>
       <nav className="mt-6 flex flex-wrap gap-2">
         {[["", "Все"], ["NEW", "Новые"], ["IN_PROGRESS", "В работе"], ["CLOSED", "Закрытые"]].map(([v, l]) => (
-          <Link key={v} href={v ? `/admin/inquiries?status=${v}` : "/admin/inquiries"} className={`btn h-9 px-4 text-xs ${(status ?? "") === v ? "btn-gold" : "btn-ghost"}`}>{l}</Link>
+          <Link key={v} href={v ? `/admin/inquiries?status=${v}` : "/admin/inquiries"} className={`btn h-9 px-4 text-xs ${(status ?? "") === v ? "btn-primary" : "btn-ghost"}`}>{l}</Link>
         ))}
       </nav>
       <div className="mt-6 space-y-3">
@@ -42,16 +42,16 @@ export default async function Inquiries(props: PageProps<"/admin/inquiries">) {
         {items.map((q) => {
           const href = contactHref(q.contact);
           return (
-            <article key={q.id} className={`lux-card p-5 ${q.status === "NEW" ? "ring-1 ring-gold-300/30" : ""}`}>
+            <article key={q.id} className={`lux-card p-5 ${q.status === "NEW" ? "ring-1 ring-sky-300/30" : ""}`}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="font-display text-lg">
-                    {q.listing ? <Link href={`/admin/listings/${q.listing.id}`} className="hover:text-gold-200">{formatNumber(q.number)}</Link> : formatNumber(q.number)}
+                    {q.listing ? <Link href={`/admin/listings/${q.listing.id}`} className="hover:text-sky-200">{formatNumber(q.number)}</Link> : formatNumber(q.number)}
                     {q.listing && <span className="ml-2 text-sm text-fog">ID #{q.listing.ref}</span>}
                   </p>
                   <p className="mt-1 text-sm">
                     <span className="text-cream">{q.name}</span> ·{" "}
-                    {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="text-gold-200 hover:underline">{q.contact}</a> : <span>{q.contact}</span>}
+                    {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="text-sky-200 hover:underline">{q.contact}</a> : <span>{q.contact}</span>}
                     {q.user && <span className="text-fog"> · {q.user.email}</span>}
                   </p>
                   {q.message && <p className="mt-2 max-w-2xl whitespace-pre-line text-sm text-mist">{q.message}</p>}
@@ -62,7 +62,7 @@ export default async function Inquiries(props: PageProps<"/admin/inquiries">) {
                     <form key={s} action={setInquiryStatus}>
                       <input type="hidden" name="id" value={q.id} />
                       <input type="hidden" name="status" value={s} />
-                      <button className={`btn h-8 px-3 text-xs ${q.status === s ? "btn-gold" : "btn-ghost"}`}>{LABEL[s]}</button>
+                      <button className={`btn h-8 px-3 text-xs ${q.status === s ? "btn-primary" : "btn-ghost"}`}>{LABEL[s]}</button>
                     </form>
                   ))}
                   <form action={deleteInquiry}>

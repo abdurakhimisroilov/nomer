@@ -20,10 +20,10 @@ export function LoginForm({ t, next }: { t: Dict["auth"]; next?: string }) {
         <input id="password" name="password" type="password" required autoComplete="current-password" maxLength={200} className="field" />
       </div>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-gold h-12 w-full text-sm">{t.submitLogin}</SubmitButton>
+      <SubmitButton className="btn btn-primary h-12 w-full text-sm">{t.submitLogin}</SubmitButton>
       <p className="text-center text-sm text-mist">
         {t.noAccount}{" "}
-        <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="text-gold-200 hover:underline">{t.submitRegister}</Link>
+        <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="text-sky-200 hover:underline">{t.submitRegister}</Link>
       </p>
     </form>
   );
@@ -52,10 +52,10 @@ export function RegisterForm({ t, next }: { t: Dict["auth"]; next?: string }) {
         <p className="mt-1.5 text-xs text-fog">{t.passwordHint}</p>
       </div>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-gold h-12 w-full text-sm">{t.submitRegister}</SubmitButton>
+      <SubmitButton className="btn btn-primary h-12 w-full text-sm">{t.submitRegister}</SubmitButton>
       <p className="text-center text-sm text-mist">
         {t.haveAccount}{" "}
-        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="text-gold-200 hover:underline">{t.submitLogin}</Link>
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="text-sky-200 hover:underline">{t.submitLogin}</Link>
       </p>
     </form>
   );

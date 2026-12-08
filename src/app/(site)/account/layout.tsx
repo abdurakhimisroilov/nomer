@@ -14,7 +14,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
     ["/account/listings", t.account.myListings],
   ];
   return (
-    <div className="relative pt-[72px]">
+    <div className="relative">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden"><div className="aurora opacity-50" /></div>
       <div className="relative mx-auto max-w-5xl px-5 pt-14 lg:px-8">
         <p className="eyebrow">{user.email}</p>
@@ -23,7 +23,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           {tabs.map(([href, label]) => (
             <Link key={href} href={href} className="btn btn-ghost h-10 px-5 text-sm">{label}</Link>
           ))}
-          <Link href="/account/listings/new" className="btn btn-emerald h-10 px-5 text-sm">+ {t.account.addListing}</Link>
+          <Link href="/account/listings/new" className="btn btn-secondary h-10 px-5 text-sm">+ {t.account.addListing}</Link>
         </nav>
         <div className="mt-10">{children}</div>
       </div>

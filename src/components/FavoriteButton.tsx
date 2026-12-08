@@ -8,11 +8,13 @@ export function FavoriteButton({
   initial,
   labels,
   variant = "icon",
+  small = false,
 }: {
   listingId: string;
   initial: boolean;
   labels: { add: string; remove: string };
   variant?: "icon" | "wide";
+  small?: boolean;
 }) {
   const [pending, start] = useTransition();
   const [fav, setFav] = useOptimistic(initial);
@@ -34,13 +36,13 @@ export function FavoriteButton({
       <path
         d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 6 3.6 4.7 7.3-1.8 4.8-9.3 9.2-9.3 9.2Z"
         fill={fav ? "url(#fav-g)" : "none"}
-        stroke={fav ? "#dcc48b" : "currentColor"}
+        stroke={fav ? "#80aad3" : "currentColor"}
         strokeWidth="1.6"
       />
       <defs>
         <linearGradient id="fav-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6ecd2" />
-          <stop offset="1" stopColor="#b39256" />
+          <stop offset="0" stopColor="#e3f4ff" />
+          <stop offset="1" stopColor="#3f6593" />
         </linearGradient>
       </defs>
     </svg>
@@ -61,8 +63,8 @@ export function FavoriteButton({
       aria-pressed={fav}
       aria-label={label}
       title={label}
-      className={`relative z-10 grid h-10 w-10 place-items-center rounded-full border transition-all duration-300 hover:scale-110 ${
-        fav ? "border-gold-300/50 bg-gold-300/10 text-gold-200" : "border-white/10 bg-black/30 text-mist hover:text-gold-200"
+      className={`relative z-10 grid ${small ? "h-9 w-9" : "h-10 w-10"} place-items-center rounded-full border transition-all duration-300 hover:scale-110 ${
+        fav ? "border-sky-300/60 bg-sky-400/20 text-sky-200" : "border-sky-300/20 bg-ink-900 text-mist hover:text-sky-200"
       }`}
     >
       {heart}

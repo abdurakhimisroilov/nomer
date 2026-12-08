@@ -5,7 +5,8 @@ import { getDict } from "@/lib/i18n";
 import { getCurrentUser } from "@/lib/auth";
 import { favoriteIdsFor, readFilters, searchListings } from "@/lib/listings";
 import { OPERATOR_NAMES, PATTERN_KEYS, PREFIXES } from "@/lib/phone";
-import { NumberCard } from "@/components/NumberCard";
+import { NumberRow } from "@/components/NumberRow";
+import { getDeliveryConfig } from "@/lib/delivery";
 import { AutoSubmit } from "@/components/AutoSubmit";
 import { FiltersDetails } from "@/components/FiltersDetails";
 
@@ -18,12 +19,14 @@ export default async function Catalog(props: PageProps<"/numbers">) {
   const sp = await props.searchParams;
   const f = readFilters(sp);
   const user = await getCurrentUser();
-  const [{ t, lang }, categories, result, favs] = await Promise.all([
+  const [{ t, lang }, categories, result, favs, delivery] = await Promise.all([
     getDict(),
     db.category.findMany({ orderBy: { sortOrder: "asc" } }),
     searchListings(f),
     favoriteIdsFor(user?.id),
+    getDeliveryConfig(),
   ]);
+  const canBuy = delivery.tashkentEnabled || delivery.regionalEnabled;
   const active = Object.entries(f).filter(([k, v]) => v && k !== "page" && k !== "sort").length;
 
   const pageHref = (p: number) => {
@@ -32,22 +35,21 @@ export default async function Catalog(props: PageProps<"/numbers">) {
   };
 
   return (
-    <div className="relative pt-[72px]">
+    <div className="relative">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden">
-        <div className="aurora opacity-60" />
-        <div className="grid-lines" />
-      </div>
-      <div className="relative mx-auto max-w-7xl px-5 pt-14 lg:px-8">
-        <p className="eyebrow">{t.hero.eyebrow}</p>
-        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">{t.catalog.title}</h1>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[300px_1fr]">
+      </div>
+      <div className="relative mx-auto max-w-5xl px-4 pt-6">
+        <p className="eyebrow">{t.hero.eyebrow}</p>
+        <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{t.catalog.title}</h1>
+
+        <div className="mt-6 grid gap-5 lg:grid-cols-[280px_1fr]">
           {/* Filters */}
           <aside>
-            <FiltersDetails className="group lux-card p-0 lg:sticky lg:top-24">
+            <FiltersDetails className="group lux-card p-0 lg:sticky lg:top-20">
               <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-5 font-display text-sm lg:pointer-events-none [&::-webkit-details-marker]:hidden">
                 {t.catalog.filters}
-                {active > 0 && <span className="rounded-full bg-gold-300 px-2 py-0.5 text-xs text-ink-950">{active}</span>}
+                {active > 0 && <span className="rounded-full bg-sky-300 px-2 py-0.5 text-xs text-ink-950">{active}</span>}
               </summary>
               <form action="/numbers" method="get" className="space-y-5 px-6 pb-6">
                 <AutoSubmit />
@@ -80,7 +82,7 @@ export default async function Catalog(props: PageProps<"/numbers">) {
                 <Select id="f-sort" name="sort" label={t.catalog.sort} value={f.sort} any={t.catalog.sortNew}
                   options={[["price_asc", t.catalog.sortPriceAsc], ["price_desc", t.catalog.sortPriceDesc]]} />
                 <div className="flex gap-2 pt-1">
-                  <button type="submit" className="btn btn-gold h-11 flex-1 text-sm">{t.catalog.apply}</button>
+                  <button type="submit" className="btn btn-primary h-11 flex-1 text-sm">{t.catalog.apply}</button>
                   <Link href="/numbers" className="btn btn-ghost h-11 px-4 text-sm">{t.catalog.reset}</Link>
                 </div>
               </form>
@@ -99,9 +101,9 @@ export default async function Catalog(props: PageProps<"/numbers">) {
                 <Link href="/numbers" className="btn btn-ghost mt-6 h-11 px-6 text-sm">{t.catalog.reset}</Link>
               </div>
             ) : (
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-3 space-y-2">
                 {result.items.map((l) => (
-                  <NumberCard key={l.id} listing={l} t={t} lang={lang} isFavorite={favs.has(l.id)} />
+                  <NumberRow key={l.id} listing={l} t={t} lang={lang} isFavorite={favs.has(l.id)} canBuy={canBuy} />
                 ))}
               </div>
             )}

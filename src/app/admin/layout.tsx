@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             {nav.map(([href, label, badge]) => (
               <Link key={href} href={href} className="flex shrink-0 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-mist transition-colors hover:bg-white/5 hover:text-cream">
                 {label}
-                {badge ? <span className="rounded-full bg-gold-300 px-2 py-0.5 text-[0.65rem] font-bold text-ink-950">{badge}</span> : null}
+                {badge ? <span className="rounded-full bg-sky-300 px-2 py-0.5 text-[0.65rem] font-bold text-ink-950">{badge}</span> : null}
               </Link>
             ))}
           </nav>

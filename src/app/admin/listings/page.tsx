@@ -42,7 +42,7 @@ export default async function AdminListings(props: PageProps<"/admin/listings">)
           <p className="eyebrow">Каталог</p>
           <h1 className="mt-3 font-display text-3xl">Номера <span className="text-fog tnum">{listings.length}</span></h1>
         </div>
-        <Link href="/admin/listings/new" className="btn btn-gold h-11 px-6 text-sm">+ Добавить номер</Link>
+        <Link href="/admin/listings/new" className="btn btn-primary h-11 px-6 text-sm">+ Добавить номер</Link>
       </div>
       {sp.saved && <p role="status" className="mt-6 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">Сохранено.</p>}
 
@@ -79,10 +79,10 @@ export default async function AdminListings(props: PageProps<"/admin/listings">)
           </thead>
           <tbody>
             {listings.map((l) => (
-              <tr key={l.id} className={`border-b border-white/5 last:border-0 ${l.published ? "" : "bg-gold-300/[0.03]"}`}>
+              <tr key={l.id} className={`border-b border-white/5 last:border-0 ${l.published ? "" : "bg-sky-300/[0.03]"}`}>
                 <td className="px-4 py-3 text-fog tnum">#{l.ref}</td>
                 <td className="px-4">
-                  <Link href={`/admin/listings/${l.id}`} className="font-display whitespace-nowrap hover:text-gold-200">{formatNumber(l.number)}</Link>
+                  <Link href={`/admin/listings/${l.id}`} className="font-display whitespace-nowrap hover:text-sky-200">{formatNumber(l.number)}</Link>
                   <div className="text-xs text-fog">{l.operator} · просм. {l.views} · заявок {l._count.inquiries}</div>
                 </td>
                 <td className="px-4">
@@ -108,12 +108,12 @@ export default async function AdminListings(props: PageProps<"/admin/listings">)
                     <form action={toggleListingFlag}>
                       <input type="hidden" name="id" value={l.id} />
                       <input type="hidden" name="flag" value="published" />
-                      <button className={`btn h-8 px-3 text-xs ${l.published ? "btn-emerald" : "btn-ghost"}`}>{l.published ? "Опубликован" : "Скрыт"}</button>
+                      <button className={`btn h-8 px-3 text-xs ${l.published ? "btn-secondary" : "btn-ghost"}`}>{l.published ? "Опубликован" : "Скрыт"}</button>
                     </form>
                     <form action={toggleListingFlag}>
                       <input type="hidden" name="id" value={l.id} />
                       <input type="hidden" name="flag" value="featured" />
-                      <button title="Премиальная подборка" className={`btn h-8 px-3 text-xs ${l.featured ? "btn-gold" : "btn-ghost"}`}>★</button>
+                      <button title="Премиальная подборка" className={`btn h-8 px-3 text-xs ${l.featured ? "btn-primary" : "btn-ghost"}`}>★</button>
                     </form>
                   </div>
                 </td>

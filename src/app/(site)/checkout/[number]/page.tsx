@@ -28,7 +28,7 @@ export default async function CheckoutPage(props: PageProps<"/checkout/[number]"
     listing.status !== "AVAILABLE" ? t.checkout.errUnavailable : listing.price === null ? t.checkout.errPrice : !cfg.tashkentEnabled && !cfg.regionalEnabled ? t.checkout.errMethod : null;
 
   return (
-    <div className="relative pt-[72px]">
+    <div className="relative">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden"><div className="aurora opacity-60" /><div className="grid-lines" /></div>
       <div className="relative mx-auto max-w-6xl px-5 pt-12 lg:px-8">
         <Link href={`/numbers/${number}`} className="text-xs text-fog hover:text-cream">← {formatNumber(number)}</Link>

@@ -71,8 +71,8 @@ export default async function OrderPage(props: PageProps<"/account/orders/[ref]"
                 const done = current >= i;
                 return (
                   <li key={s} className="flex flex-col gap-2">
-                    <span className={`h-1.5 rounded-full transition-colors ${done ? "bg-gradient-to-r from-gold-400 to-gold-200" : "bg-white/10"}`} />
-                    <span className={`hidden text-[0.68rem] leading-tight sm:block ${current === i ? "text-gold-200" : done ? "text-mist" : "text-fog"}`}>{t.deliveryStatus[s]}</span>
+                    <span className={`h-1.5 rounded-full transition-colors ${done ? "bg-gradient-to-r from-sky-400 to-sky-200" : "bg-white/10"}`} />
+                    <span className={`hidden text-[0.68rem] leading-tight sm:block ${current === i ? "text-sky-200" : done ? "text-mist" : "text-fog"}`}>{t.deliveryStatus[s]}</span>
                   </li>
                 );
               })}
@@ -96,7 +96,7 @@ export default async function OrderPage(props: PageProps<"/account/orders/[ref]"
       </section>
 
       {/* Ownership transfer — separate from delivery */}
-      <section className="rounded-3xl border border-gold-300/25 bg-gold-300/[0.06] p-6 sm:p-8">
+      <section className="rounded-3xl border border-sky-300/25 bg-sky-300/[0.06] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-lg">{t.orders.ownershipStatus}</h2>
           <OwnershipBadge status={order.ownershipStatus} t={t} />
@@ -113,19 +113,19 @@ export default async function OrderPage(props: PageProps<"/account/orders/[ref]"
             <div className="flex justify-between gap-4">
               <dt className="text-mist">{t.checkout.delivery}</dt>
               <dd className="text-right tnum">
-                {feeKnown ? formatPrice(order.deliveryFee!, lang) : <span className="text-gold-200">{t.checkout.feeConfirm}</span>}
-                <span className={`block text-xs ${order.deliveryFeeConfirmed ? "text-emerald-300" : "text-gold-300"}`}>
+                {feeKnown ? formatPrice(order.deliveryFee!, lang) : <span className="text-sky-200">{t.checkout.feeConfirm}</span>}
+                <span className={`block text-xs ${order.deliveryFeeConfirmed ? "text-emerald-300" : "text-sky-300"}`}>
                   {order.deliveryFeeConfirmed ? t.orders.feeConfirmed : feeKnown ? t.checkout.feeEstimate : ""}
                 </span>
               </dd>
             </div>
           </dl>
-          <div className="divider-gold my-5" />
+          <div className="divider my-5" />
           <div className="flex items-end justify-between">
             <span className="text-sm text-mist">{t.checkout.total}</span>
-            <span className="font-display text-2xl whitespace-nowrap text-gold tnum">{formatPrice(orderTotal(order), lang)}</span>
+            <span className="font-display text-2xl whitespace-nowrap text-accent tnum">{formatPrice(orderTotal(order), lang)}</span>
           </div>
-          {!order.deliveryFeeConfirmed && <p className="mt-3 text-xs text-gold-200/90">{t.checkout.totalNote}</p>}
+          {!order.deliveryFeeConfirmed && <p className="mt-3 text-xs text-sky-200/90">{t.checkout.totalNote}</p>}
           {order.status === "ACTIVE" && order.deliveryStatus === "AWAITING_CONFIRMATION" && (
             <form action={cancelOwnOrder} className="mt-6">
               <input type="hidden" name="id" value={order.id} />
@@ -136,10 +136,10 @@ export default async function OrderPage(props: PageProps<"/account/orders/[ref]"
 
         <section className="lux-card p-6 sm:p-8">
           <h2 className="font-display text-lg">{t.orders.history}</h2>
-          <ol className="mt-5 space-y-4 border-l border-gold-300/20 pl-5">
+          <ol className="mt-5 space-y-4 border-l border-sky-300/20 pl-5">
             {order.events.map((e) => (
               <li key={e.id} className="relative">
-                <span className="absolute top-1.5 -left-[25px] h-2.5 w-2.5 rounded-full bg-gold-300 shadow-[0_0_10px] shadow-gold-300/60" />
+                <span className="absolute top-1.5 -left-[25px] h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_10px] shadow-sky-300/60" />
                 <p className="text-sm text-cream">{eventText(e.kind, e.value)}</p>
                 <p className="text-xs text-fog">{formatDateTime(e.createdAt)}</p>
               </li>

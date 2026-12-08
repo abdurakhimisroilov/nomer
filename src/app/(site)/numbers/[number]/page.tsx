@@ -12,7 +12,7 @@ import { formatDate, formatPrice } from "@/lib/format";
 import { formatNumber, highlightLength } from "@/lib/phone";
 import { getDeliveryConfig } from "@/lib/delivery";
 import { NumberDisplay } from "@/components/NumberDisplay";
-import { NumberCard } from "@/components/NumberCard";
+import { NumberRow } from "@/components/NumberRow";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ContactSeller, type Channels } from "@/components/ContactSeller";
@@ -116,15 +116,13 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
   };
 
   return (
-    <div className="relative pt-[72px]">
+    <div className="relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[640px] overflow-hidden">
         <div className="aurora" />
-        <div className="grid-lines" />
-        <div className="grain" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 pt-10 lg:px-8">
+      <div className="relative mx-auto max-w-3xl px-4 pt-4">
         <nav className="flex items-center gap-2 text-xs text-fog" aria-label="breadcrumb">
           <Link href="/" className="hover:text-cream">{settings.brandName}</Link>
           <span>/</span>
@@ -134,16 +132,16 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
         </nav>
 
         {!listing.published && (
-          <p className="mt-6 rounded-xl border border-gold-300/30 bg-gold-300/10 px-4 py-3 text-sm text-gold-100">
+          <p className="mt-6 rounded-xl border border-sky-300/30 bg-sky-300/10 px-4 py-3 text-sm text-sky-100">
             {t.account.moderation} — {lang === "uz" ? "e’lon hali nashr qilinmagan." : "объявление ещё не опубликовано."}
           </p>
         )}
 
-        <section className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="glass relative overflow-hidden rounded-[2rem] p-7 sm:p-12">
+        <section className="mt-3 grid gap-3">
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-sky-500 via-sky-700 to-ink-800 p-6 sm:p-10">
             <div className="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl" />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-gold-300/25 bg-gold-300/5 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-gold-200 uppercase">{listing.operator}</span>
+              <span className="rounded-full border border-sky-300/25 bg-sky-300/5 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-sky-200 uppercase">{listing.operator}</span>
               <StatusBadge status={listing.status} t={t} />
               <span className="text-xs text-fog">ID #{listing.ref}</span>
             </div>
@@ -155,7 +153,7 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
               <ul className="mt-6 flex flex-wrap gap-2">
                 {listing.patterns.map((p) => (
                   <li key={p}>
-                    <Link href={`/numbers?pattern=${p}`} className="rounded-full border border-emerald-400/20 bg-emerald-500/5 px-3 py-1.5 text-xs text-emerald-300 hover:border-emerald-400/50">
+                    <Link href={`/numbers?pattern=${p}`} className="rounded-full border border-sky-300/30 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:border-sky-300/60">
                       {t.patterns[p]}
                     </Link>
                   </li>
@@ -164,11 +162,11 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
             )}
           </div>
 
-          <aside className="lux-card flex flex-col p-7 sm:p-9">
+          <aside className="lux-card flex flex-col p-6 sm:p-8">
             <p className="label">{t.listing.price}</p>
-            <p className={`mt-2 font-display tnum ${price ? "text-4xl text-gold" : "text-2xl text-gold-200"}`}>{price ?? t.listing.onRequest}</p>
-            <div className="divider-gold my-7" />
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm">
+            <p className={`mt-2 font-display tnum ${price ? "text-4xl font-extrabold text-white" : "text-2xl font-extrabold text-sky-200"}`}>{price ?? t.listing.onRequest}</p>
+            <div className="divider my-7" />
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm sm:grid-cols-3">
               <Info label={t.listing.operator} value={`${listing.operator} · ${listing.prefix}`} />
               <Info label={t.listing.category} value={catName} />
               <Info label={t.listing.status} value={t.status[listing.status]} />
@@ -182,7 +180,7 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
               ) : (
                 <>
                 {listing.status === "AVAILABLE" && listing.price !== null && (delivery.tashkentEnabled || delivery.regionalEnabled) && (
-                  <Link href={`/checkout/${listing.number}`} className="btn btn-emerald h-14 w-full px-8 text-base">
+                  <Link href={`/checkout/${listing.number}`} className="btn btn-secondary h-14 w-full px-8 text-base">
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></svg>
                     {t.checkout.buy}
                   </Link>
@@ -214,11 +212,11 @@ export default async function NumberPage(props: PageProps<"/numbers/[number]">) 
         )}
 
         {similar.length > 0 && (
-          <section className="mt-24">
-            <h2 className="font-display text-3xl font-medium tracking-tight">{t.listing.similar}</h2>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="mt-10">
+            <h2 className="text-xl font-extrabold">{t.listing.similar}</h2>
+            <div className="mt-4 space-y-2">
               {similar.map((l) => (
-                <NumberCard key={l.id} listing={l} t={t} lang={lang} isFavorite={favs.has(l.id)} />
+                <NumberRow key={l.id} listing={l} t={t} lang={lang} isFavorite={favs.has(l.id)} canBuy={delivery.tashkentEnabled || delivery.regionalEnabled} />
               ))}
             </div>
           </section>

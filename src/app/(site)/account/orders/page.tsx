@@ -15,7 +15,7 @@ export default async function MyOrders() {
     return (
       <div className="lux-card grid place-items-center px-6 py-20 text-center">
         <p className="text-mist">{t.orders.empty}</p>
-        <Link href="/numbers" className="btn btn-gold mt-6 h-11 px-6 text-sm">{t.nav.catalog}</Link>
+        <Link href="/numbers" className="btn btn-primary mt-6 h-11 px-6 text-sm">{t.nav.catalog}</Link>
       </div>
     );
   return (

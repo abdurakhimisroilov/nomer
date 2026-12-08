@@ -81,8 +81,8 @@ export function ListingForm({
           </select>
         </div>
         <div className="flex flex-wrap gap-6 pt-1">
-          <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="published" defaultChecked={v("published") === "true"} className="h-4 w-4 accent-[#c8a967]" /> Опубликован</label>
-          <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="featured" defaultChecked={v("featured") === "true"} className="h-4 w-4 accent-[#c8a967]" /> В премиальной подборке</label>
+          <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="published" defaultChecked={v("published") === "true"} className="h-4 w-4 accent-[#5b86b6]" /> Опубликован</label>
+          <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="featured" defaultChecked={v("featured") === "true"} className="h-4 w-4 accent-[#5b86b6]" /> В премиальной подборке</label>
         </div>
       </div>
       <div className="space-y-5">

@@ -18,7 +18,7 @@ export default async function Settings() {
       <div className="lux-card mt-6 p-6 sm:p-8 text-sm">
         <h2 className="font-display text-lg">Telegram-бот для заявок</h2>
         <p className="mt-3 text-mist">
-          Статус: {telegramConfigured() ? <span className="text-emerald-300">подключён</span> : <span className="text-gold-200">не настроен</span>}
+          Статус: {telegramConfigured() ? <span className="text-emerald-300">подключён</span> : <span className="text-sky-200">не настроен</span>}
         </p>
         <p className="mt-3 text-fog">
           Токен бота хранится только в переменных окружения сервера (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID), не в базе и не в коде сайта.

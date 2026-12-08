@@ -76,13 +76,13 @@ export default async function DeliveryOrders(props: PageProps<"/admin/delivery">
       <div className="mt-6 space-y-3">
         {orders.length === 0 && <p className="lux-card px-6 py-12 text-center text-fog">Заказов нет.</p>}
         {orders.map((o) => (
-          <Link key={o.id} href={`/admin/delivery/${o.id}`} className={`lux-card lux-card-hover grid gap-4 p-5 md:grid-cols-[1.1fr_1.4fr_auto] md:items-center ${o.deliveryStatus === "AWAITING_CONFIRMATION" && o.status === "ACTIVE" ? "ring-1 ring-gold-300/30" : ""}`}>
+          <Link key={o.id} href={`/admin/delivery/${o.id}`} className={`lux-card lux-card-hover grid gap-4 p-5 md:grid-cols-[1.1fr_1.4fr_auto] md:items-center ${o.deliveryStatus === "AWAITING_CONFIRMATION" && o.status === "ACTIVE" ? "ring-1 ring-sky-300/30" : ""}`}>
             <div>
               <p className="text-xs text-fog">#{o.ref} · {formatDateTime(o.createdAt)}</p>
               <p className="mt-1 font-display text-lg">{formatNumber(o.number)}</p>
               <p className="text-sm text-mist tnum">
                 {formatAmount(orderTotal(o))} сум
-                {!o.deliveryFeeConfirmed && <span className="ml-2 text-xs text-gold-300">доставка не подтверждена</span>}
+                {!o.deliveryFeeConfirmed && <span className="ml-2 text-xs text-sky-300">доставка не подтверждена</span>}
               </p>
             </div>
             <div className="text-sm">
@@ -90,7 +90,7 @@ export default async function DeliveryOrders(props: PageProps<"/admin/delivery">
               <p className="mt-1 text-xs text-fog">
                 {o.deliveryMethod === "TASHKENT" ? `Ташкент, ${districtName(o.district, "ru")}` : `${regionName(o.region, "ru")}, ${o.district}`} — {o.address}
               </p>
-              {o.trackingNumber && <p className="mt-1 text-xs text-gold-200">Трек: {o.trackingNumber}</p>}
+              {o.trackingNumber && <p className="mt-1 text-xs text-sky-200">Трек: {o.trackingNumber}</p>}
             </div>
             <div className="flex flex-wrap gap-1.5 md:justify-end">
               <OrderStatusBadge status={o.status} t={t} />

@@ -39,7 +39,7 @@ export function CategoryForm({ cat }: { cat: Cat }) {
           <input id={`${p}-duz`} name="descriptionUz" defaultValue={cat.descriptionUz} className="field" />
         </div>
         <div className="flex flex-wrap items-center gap-3 md:col-span-4">
-          <SubmitButton className="btn btn-gold h-10 px-5 text-sm">{cat.id ? "Сохранить" : "Добавить категорию"}</SubmitButton>
+          <SubmitButton className="btn btn-primary h-10 px-5 text-sm">{cat.id ? "Сохранить" : "Добавить категорию"}</SubmitButton>
           {cat.id && <span className="text-xs text-fog">номеров: {cat.count ?? 0}</span>}
           <FormMessage state={state} />
         </div>

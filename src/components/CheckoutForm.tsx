@@ -38,20 +38,20 @@ export function CheckoutForm(p: CheckoutProps) {
 
   const methodCard = (m: "TASHKENT" | "REGIONAL", title: string, sub: string, enabled: boolean, price: string, icon: React.ReactNode) => (
     <label
-      className={`lux-card relative flex cursor-pointer flex-col gap-3 p-5 transition-all duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-300 ${
-        !enabled ? "cursor-not-allowed opacity-45" : method === m ? "ring-1 ring-gold-300/70 shadow-[0_20px_60px_-30px_rgba(220,196,139,0.6)]" : "hover:-translate-y-0.5"
+      className={`lux-card relative flex cursor-pointer flex-col gap-3 p-5 transition-all duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky-300 ${
+        !enabled ? "cursor-not-allowed opacity-45" : method === m ? "ring-1 ring-sky-300/70 shadow-[0_20px_60px_-30px_rgba(128,170,211,0.6)]" : "hover:-translate-y-0.5"
       }`}
     >
       <input type="radio" name="method" value={m} checked={method === m} disabled={!enabled} onChange={() => setMethod(m)} className="sr-only" />
       <span className="flex items-start justify-between gap-3">
-        <span className={`grid h-11 w-11 place-items-center rounded-2xl border ${method === m ? "border-gold-300/50 bg-gold-300/10 text-gold-200" : "border-white/10 text-mist"}`}>{icon}</span>
-        <span className={`grid h-5 w-5 place-items-center rounded-full border ${method === m ? "border-gold-300" : "border-white/20"}`}>
-          {method === m && <span className="h-2.5 w-2.5 rounded-full bg-gold-300" />}
+        <span className={`grid h-11 w-11 place-items-center rounded-2xl border ${method === m ? "border-sky-300/50 bg-sky-300/10 text-sky-200" : "border-white/10 text-mist"}`}>{icon}</span>
+        <span className={`grid h-5 w-5 place-items-center rounded-full border ${method === m ? "border-sky-300" : "border-white/20"}`}>
+          {method === m && <span className="h-2.5 w-2.5 rounded-full bg-sky-300" />}
         </span>
       </span>
       <span className="font-display text-base text-cream">{title}</span>
       <span className="text-xs leading-relaxed text-mist">{enabled ? sub : t.disabled}</span>
-      <span className="mt-auto font-display text-sm text-gold-200 tnum">{enabled ? price : "—"}</span>
+      <span className="mt-auto font-display text-sm text-sky-200 tnum">{enabled ? price : "—"}</span>
     </label>
   );
 
@@ -67,7 +67,7 @@ export function CheckoutForm(p: CheckoutProps) {
         {/* Step 1 — method */}
         <section>
           <h2 className="flex items-center gap-3 font-display text-lg">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-gold-300 text-xs text-ink-950">1</span>
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-sky-300 text-xs text-ink-950">1</span>
             {t.step1}
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -93,7 +93,7 @@ export function CheckoutForm(p: CheckoutProps) {
         {/* Step 2 — recipient & address */}
         <section className="lux-card p-6 sm:p-8">
           <h2 className="flex items-center gap-3 font-display text-lg">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-gold-300 text-xs text-ink-950">2</span>
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-sky-300 text-xs text-ink-950">2</span>
             {t.step2}
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -146,9 +146,9 @@ export function CheckoutForm(p: CheckoutProps) {
         </section>
 
         {/* Ownership vs delivery */}
-        <section className="rounded-3xl border border-gold-300/25 bg-gold-300/[0.06] p-6">
-          <h3 className="flex items-center gap-2 font-display text-sm text-gold-100">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold-300" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
+        <section className="rounded-3xl border border-sky-300/25 bg-sky-300/[0.06] p-6">
+          <h3 className="flex items-center gap-2 font-display text-sm text-sky-100">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-sky-300" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
             {t.ownershipTitle}
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-mist">{t.ownershipText}</p>
@@ -167,27 +167,27 @@ export function CheckoutForm(p: CheckoutProps) {
           <p className="label">{t.summary}</p>
           <div className="mt-4"><NumberDisplay number={p.listing.number} /></div>
           <p className="mt-1 text-xs text-fog">ID #{p.listing.ref}</p>
-          <div className="divider-gold my-6" />
+          <div className="divider my-6" />
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between gap-4"><dt className="text-mist">{t.numberPrice}</dt><dd className="whitespace-nowrap tnum">{money(p.listing.price)}</dd></div>
             <div className="flex justify-between gap-4">
               <dt className="text-mist">{t.delivery} · {method === "TASHKENT" ? t.tashkent : t.regional}</dt>
               <dd className="shrink-0 text-right whitespace-nowrap tnum">
-                {fee !== null && fee !== undefined ? money(fee) : <span className="text-gold-200">{t.feeConfirm}</span>}
-                {!feeConfirmed && fee !== null && fee !== undefined && <span className="block text-xs text-gold-300">{t.feeEstimate}</span>}
+                {fee !== null && fee !== undefined ? money(fee) : <span className="text-sky-200">{t.feeConfirm}</span>}
+                {!feeConfirmed && fee !== null && fee !== undefined && <span className="block text-xs text-sky-300">{t.feeEstimate}</span>}
               </dd>
             </div>
           </dl>
-          <div className="divider-gold my-6" />
+          <div className="divider my-6" />
           <div className="flex items-end justify-between gap-4">
             <span className="font-display text-sm text-mist">{t.total}</span>
-            <span className="font-display text-2xl whitespace-nowrap text-gold tnum sm:text-3xl">{money(total)}</span>
+            <span className="font-display text-2xl whitespace-nowrap text-accent tnum sm:text-3xl">{money(total)}</span>
           </div>
-          {!feeConfirmed && <p className="mt-3 text-xs leading-relaxed text-gold-200/90">{t.totalNote}</p>}
+          {!feeConfirmed && <p className="mt-3 text-xs leading-relaxed text-sky-200/90">{t.totalNote}</p>}
           <p className="mt-3 text-xs leading-relaxed text-fog">{t.payNote}</p>
           <div className="mt-6 space-y-3">
             <FormMessage state={state} />
-            <SubmitButton pendingText={t.placing} className="btn btn-gold h-14 w-full text-base">{t.place}</SubmitButton>
+            <SubmitButton pendingText={t.placing} className="btn btn-primary h-14 w-full text-base">{t.place}</SubmitButton>
           </div>
         </div>
       </aside>

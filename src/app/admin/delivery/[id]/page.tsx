@@ -59,7 +59,7 @@ export default async function AdminOrder(props: PageProps<"/admin/delivery/[id]"
               <p className="label">Номер</p>
               <p className="font-display text-2xl">{formatNumber(o.number)}</p>
               {o.listing ? (
-                <Link href={`/admin/listings/${o.listing.id}`} className="text-xs text-gold-300">Объявление #{o.listing.ref} · {t.status[o.listing.status]}</Link>
+                <Link href={`/admin/listings/${o.listing.id}`} className="text-xs text-sky-300">Объявление #{o.listing.ref} · {t.status[o.listing.status]}</Link>
               ) : (
                 <p className="text-xs text-fog">объявление удалено</p>
               )}
@@ -67,7 +67,7 @@ export default async function AdminOrder(props: PageProps<"/admin/delivery/[id]"
             <div>
               <p className="label">Получатель</p>
               <p className="text-cream">{o.fullName}</p>
-              <a href={`tel:${o.phone.replace(/[^\d+]/g, "")}`} className="text-sm text-gold-200">{o.phone}</a>
+              <a href={`tel:${o.phone.replace(/[^\d+]/g, "")}`} className="text-sm text-sky-200">{o.phone}</a>
             </div>
             <div className="sm:col-span-2">
               <p className="label">{o.deliveryMethod === "TASHKENT" ? "Доставка по Ташкенту" : "Доставка в регион (почта)"}</p>
@@ -118,12 +118,12 @@ export default async function AdminOrder(props: PageProps<"/admin/delivery/[id]"
                 <dt className="text-mist">Доставка</dt>
                 <dd className="text-right tnum">
                   {o.deliveryFee !== null ? `${formatAmount(o.deliveryFee)} сум` : "уточняется"}
-                  <span className={`block text-xs ${o.deliveryFeeConfirmed ? "text-emerald-300" : "text-gold-300"}`}>{o.deliveryFeeConfirmed ? "подтверждена" : "не подтверждена — не входит в итог"}</span>
+                  <span className={`block text-xs ${o.deliveryFeeConfirmed ? "text-emerald-300" : "text-sky-300"}`}>{o.deliveryFeeConfirmed ? "подтверждена" : "не подтверждена — не входит в итог"}</span>
                 </dd>
               </div>
             </dl>
-            <div className="divider-gold my-4" />
-            <div className="flex items-end justify-between"><span className="text-sm text-mist">Итого</span><span className="font-display text-2xl text-gold tnum">{formatAmount(orderTotal(o))} сум</span></div>
+            <div className="divider my-4" />
+            <div className="flex items-end justify-between"><span className="text-sm text-mist">Итого</span><span className="font-display text-2xl text-accent tnum">{formatAmount(orderTotal(o))} сум</span></div>
           </section>
 
           {active && (

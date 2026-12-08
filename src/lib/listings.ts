@@ -12,6 +12,7 @@ export type CatalogFilters = {
   q?: string;
   min?: string;
   max?: string;
+  price?: string; // exact price (price chips)
   operator?: string;
   prefix?: string;
   pattern?: string;
@@ -37,6 +38,7 @@ export function readFilters(sp: Record<string, string | string[] | undefined>): 
     q: one("q"),
     min: one("min"),
     max: one("max"),
+    price: one("price"),
     operator: one("operator"),
     prefix: one("prefix"),
     pattern: one("pattern"),
@@ -81,6 +83,8 @@ export async function searchListings(f: CatalogFilters) {
   if (min !== null || max !== null) {
     and.push({ price: { ...(min !== null ? { gte: min } : {}), ...(max !== null ? { lte: max } : {}) } });
   }
+  const exact = toBigInt(f.price);
+  if (exact !== null) and.push({ price: exact });
   if (f.operator) and.push({ operator: f.operator });
   if (f.prefix && /^\d{2}$/.test(f.prefix)) and.push({ prefix: f.prefix });
   if (f.pattern && (PATTERN_KEYS as readonly string[]).includes(f.pattern)) and.push({ patterns: { has: f.pattern } });
@@ -113,3 +117,14 @@ export async function favoriteIdsFor(userId: string | undefined): Promise<Set<st
 }
 
 export const publicListingWhere: Prisma.ListingWhereInput = { published: true };
+
+/** Price chips: distinct prices of listings for sale with their counts. */
+export async function priceGroups() {
+  const rows = await db.listing.groupBy({
+    by: ["price"],
+    where: { published: true, status: "AVAILABLE", price: { not: null } },
+    _count: true,
+    orderBy: { price: "asc" },
+  });
+  return rows.map((r) => ({ price: r.price as bigint, count: r._count }));
+}

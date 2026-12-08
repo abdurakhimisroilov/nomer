@@ -44,11 +44,11 @@ export default async function AdminHome() {
           <p className="eyebrow">Админ-панель</p>
           <h1 className="mt-3 font-display text-3xl">Обзор</h1>
         </div>
-        <Link href="/admin/listings/new" className="btn btn-gold h-11 px-6 text-sm">+ Добавить номер</Link>
+        <Link href="/admin/listings/new" className="btn btn-primary h-11 px-6 text-sm">+ Добавить номер</Link>
       </header>
 
       {!telegramConfigured() && (
-        <p className="rounded-xl border border-gold-300/30 bg-gold-300/10 px-4 py-3 text-sm text-gold-100">
+        <p className="rounded-xl border border-sky-300/30 bg-sky-300/10 px-4 py-3 text-sm text-sky-100">
           Telegram-бот не настроен: заявки сохраняются здесь, но уведомления в Telegram не отправляются. Добавьте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в .env сервера.
         </p>
       )}
@@ -70,7 +70,7 @@ export default async function AdminHome() {
       </div>
       <div className="lux-card p-6">
         <p className="text-xs text-fog">Стоимость номеров в продаже (с указанной ценой)</p>
-        <p className="mt-2 font-display text-3xl text-gold tnum">{formatAmount(inventory._sum.price ?? 0n)} сум</p>
+        <p className="mt-2 font-display text-3xl text-accent tnum">{formatAmount(inventory._sum.price ?? 0n)} сум</p>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">
@@ -81,7 +81,7 @@ export default async function AdminHome() {
             <tbody>
               {top.map((l) => (
                 <tr key={l.id} className="border-t border-white/5">
-                  <td className="py-2.5"><Link className="hover:text-gold-200" href={`/admin/listings/${l.id}`}>{formatNumber(l.number)}</Link></td>
+                  <td className="py-2.5"><Link className="hover:text-sky-200" href={`/admin/listings/${l.id}`}>{formatNumber(l.number)}</Link></td>
                   <td className="tnum">{l.views}</td><td className="tnum">{l._count.favorites}</td><td className="tnum">{l._count.inquiries}</td>
                 </tr>
               ))}
@@ -89,7 +89,7 @@ export default async function AdminHome() {
           </table>
         </section>
         <section className="lux-card p-6">
-          <div className="flex items-center justify-between"><h2 className="font-display text-lg">Последние заявки</h2><Link href="/admin/inquiries" className="text-xs text-gold-300">Все →</Link></div>
+          <div className="flex items-center justify-between"><h2 className="font-display text-lg">Последние заявки</h2><Link href="/admin/inquiries" className="text-xs text-sky-300">Все →</Link></div>
           {recentInq.length === 0 ? <p className="mt-4 text-sm text-fog">Заявок пока нет.</p> : (
             <ul className="mt-4 divide-y divide-white/5 text-sm">
               {recentInq.map((q) => (
