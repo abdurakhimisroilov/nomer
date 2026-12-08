@@ -31,6 +31,8 @@ const ru = {
     statSafe: "безопасная сделка",
   },
   home: {
+    catalogButton: "Каталог номеров",
+    catalogButtonSub: "в продаже · поиск, цены, сортировка",
     digitSearch: "Поиск по номеру (9 цифр)",
     clear: "Очистить",
     byPrice: "Выберите по цене",
@@ -335,6 +337,8 @@ const uz: Dict = {
     statSafe: "xavfsiz bitim",
   },
   home: {
+    catalogButton: "Raqamlar katalogi",
+    catalogButtonSub: "sotuvda · qidiruv, narxlar, saralash",
     digitSearch: "Raqam bo‘yicha qidirish (9 ta raqam)",
     clear: "Tozalash",
     byPrice: "Narx bo‘yicha tanlang",

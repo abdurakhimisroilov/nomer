@@ -14,7 +14,7 @@ export default async function Home(props: PageProps<"/">) {
   const sp = await props.searchParams;
   const f = readFilters(sp);
   const user = await getCurrentUser();
-  const [{ t, lang }, settings, result, prices, categories, favs, delivery] = await Promise.all([
+  const [{ t, lang }, settings, result, prices, categories, favs, delivery, catalogCount] = await Promise.all([
     getDict(),
     getSettings(),
     searchListings(f),
@@ -25,6 +25,7 @@ export default async function Home(props: PageProps<"/">) {
     }),
     favoriteIdsFor(user?.id),
     getDeliveryConfig(),
+    db.listing.count({ where: { published: true, status: { in: ["AVAILABLE", "RESERVED"] } } }),
   ]);
   const canBuy = delivery.tashkentEnabled || delivery.regionalEnabled;
 
@@ -67,6 +68,27 @@ export default async function Home(props: PageProps<"/">) {
           </div>
         </div>
       </section>
+
+      {/* Catalog button — full catalog with search, price/pattern filters and sorting */}
+      <Link
+        href="/numbers"
+        className="group mt-3 flex min-h-16 items-center gap-4 rounded-[1.25rem] border border-sky-300/35 bg-ink-800 px-4 py-3 shadow-[0_12px_32px_-18px] shadow-sky-400 transition-colors hover:border-sky-200/70 hover:bg-ink-700 active:scale-[0.99] sm:px-5"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-200 text-ink-950">
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 15.5h7M14 19.5h5" />
+          </svg>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-extrabold tracking-wide text-white uppercase sm:text-lg">{t.home.catalogButton}</span>
+          <span className="block truncate text-xs text-sky-200/80">
+            <span className="font-bold text-sky-200">{catalogCount}</span> {t.home.catalogButtonSub}
+          </span>
+        </span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sky-500 text-white transition-transform duration-300 group-hover:translate-x-1">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </span>
+      </Link>
 
       {/* Digit search */}
       <section className="lux-card mt-3 p-4 sm:p-5">
