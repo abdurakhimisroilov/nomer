@@ -5,6 +5,7 @@ RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+RUN mkdir -p public
 RUN npx prisma generate && npm run build
 
 # ---- one-shot migrations + seed (has the full toolchain) ----------------
